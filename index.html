@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>UPI & EMI Tracker</title>
+<meta name="theme-color" content="#1a73e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2240%22%20fill%3D%22%231a73e8%22/%3E%3Ctext%20x%3D%2296%22%20y%3D%22126%22%20font-size%3D%22108%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2240%22%20fill%3D%22%231a73e8%22/%3E%3Ctext%20x%3D%2296%22%20y%3D%22126%22%20font-size%3D%22108%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22UPI%20%26%20EMI%20Tracker%22%2C%20%22short_name%22%3A%20%22UPI%20Tracker%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f3f4f6%22%2C%20%22theme_color%22%3A%20%22%231a73e8%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252240%2522%2520fill%253D%2522%25231a73e8%2522/%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522126%2522%2520font-size%253D%2522108%2522%2520font-family%253D%2522sans-serif%2522%2520font-weight%253D%2522bold%2522%2520text-anchor%253D%2522middle%2522%2520fill%253D%2522%2523ffffff%2522%253E%25E2%2582%25B9%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+window.onerror = function(msg, src, line) {
+  alert("App Error: " + msg + " (Line " + line + ")");
+};
+</script>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--txt:#111827;--mut:#6b7280;--pri:#1a73e8;--amb:#d97706;--ambbg:#fffbeb;--red:#dc2626;--grn:#16a34a;--bdr:#e5e7eb}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:76px}
+.hdr{background:var(--pri);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hdr h1{margin:0;font-size:18px;font-weight:700;color:#fff}
+.ubadge{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 13px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sec{display:none}.sec.act{display:block}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--bdr);border-radius:10px;font-size:14px;margin-top:6px;background:#fff;color:var(--txt)}
+button{border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.pri{background:var(--pri);color:#fff;width:100%;margin-top:10px}
+.secbtn{background:#f3f4f6;color:var(--txt)}
+.addsoft{background:#eff6ff;color:var(--pri);border:1px solid #dbeafe;padding:10px 16px;border-radius:10px;font-weight:700;white-space:nowrap}
+.dng{background:#fee2e2;color:var(--red);width:100%;margin-top:8px}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ucard{border:1.5px solid var(--bdr);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;color:var(--txt);background:#fff;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.ucard.act{border-color:var(--pri);color:var(--pri);background:#f8fbff}
+.catrow{display:grid;grid-template-columns:1.25fr 1fr auto;gap:8px;align-items:center;margin-top:10px}
+.catbtn{border:1.5px solid var(--bdr);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:600;color:var(--txt);background:#fff;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;min-width:0}
+.catbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catbtn.act{border-color:var(--pri);color:var(--pri);background:#f8fbff}
+.amtbox{position:relative}
+.amtbox input{margin-top:0;padding-right:26px;text-align:right}
+.amtbox::after{content:"₹";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:13px;pointer-events:none}
+.qadd{background:var(--grn);color:#fff;padding:11px 13px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{padding:7px 13px;border-radius:20px;background:#f3f4f6;color:var(--txt);font-size:13px;font-weight:600;cursor:pointer}
+.pill.act{background:var(--pri);color:#fff}
+.totpill{display:inline-block;background:#111827;color:#fff;padding:8px 18px;border-radius:24px;font-size:13px;font-weight:700;letter-spacing:.3px}
+.emipill{display:inline-block;background:#fef3c7;color:#b45309;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-left:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f3f4f6;cursor:pointer}
+.row:last-child{border-bottom:none}
+.ico{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:11px;flex-shrink:0}
+.fbar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
+.fbtn{background:#fff;color:var(--txt);font-size:12px;padding:9px 4px;border-right:1px solid var(--bdr);border-radius:0;font-weight:600}
+.fbtn:last-child{border-right:none}
+.fbtn.act{background:#eff6ff;color:var(--pri)}
+.fpop{background:#f9fafb;border:1px solid var(--bdr);border-radius:10px;padding:10px;margin-top:8px;display:none}
+.fpop.open{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);z-index:30}
+.nbtn{background:none;color:var(--mut);padding:9px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:0}
+.nbtn.act{color:var(--pri);font-weight:700}
+.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:none;align-items:flex-end;justify-content:center}
+.modalbg.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:540px;border-radius:18px 18px 0 0;padding:18px;max-height:88vh;overflow-y:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbl{font-size:12px;color:var(--mut);font-weight:600;display:block;margin-top:8px}
+.emibox{background:var(--ambbg);border:1px solid #fde68a}
+.lcard{border-left:4px solid var(--amb);cursor:pointer}
+.note{text-align:center;font-size:12px;color:var(--mut);padding:8px 0 16px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:24px;font-size:13px;font-weight:600;z-index:120;display:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div><h1>UPI &amp; EMI Tracker</h1><div id="syncSt" style="font-size:11px;opacity:.85">Offline mode</div></div>
+  <button class="ubadge" id="hdrUser" onclick="goTab('users')">User: Ravikumar ▾</button>
+</div>
+
+<div class="wrap">
+  <!-- TAB 1: USERS -->
+  <div id="tab-users" class="sec act">
+    <div class="card">
+      <div style="font-weight:700;font-size:16px">1. Select User</div>
+      <div class="ugrid" id="userPills"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;font-size:16px">Add New User</div>
+      <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+        <input id="newUserInp" placeholder="Enter name (e.g., Ravi, Family, Work)" style="margin:0">
+        <button class="addsoft" onclick="addUser()">+ Add</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;font-size:16px">Google Drive Sync</div>
+      <div style="font-size:12px;color:var(--mut);margin-top:4px">Paste your Apps Script Web App URL once to auto-sync across all devices.</div>
+      <input id="syncUrlInp" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:8px">
+      <input id="syncKeyInp" placeholder="Sync Key (default: RK-UPI-2026)" value="RK-UPI-2026" style="margin-top:6px">
+      <button class="pri" onclick="connectDriveSync()">Connect &amp; Sync Now</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: CATEGORIES & LOG -->
+  <div id="tab-log" class="sec">
+    <div class="card">
+      <div style="font-weight:700;font-size:16px">2. Expense Categories &amp; Quick Add</div>
+      <div style="font-size:12px;color:var(--mut);margin-top:4px">Type an amount on the right of any category and tap <strong>+ Add</strong> to log immediately.</div>
+      <div id="catQuickList"></div>
+      <div style="display:flex;gap:10px;margin-top:14px;align-items:center">
+        <input id="newCatInp" placeholder="Add category (e.g., Bike Petrol)" style="margin:0">
+        <button class="addsoft" onclick="addCustomCat()">+ Add</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;font-size:16px;margin-bottom:4px">Detailed Log Payment</div>
+      <input id="qAmt" type="number" step="0.01" placeholder="Amount (₹)">
+      <input id="qMer" placeholder="Merchant / Description (e.g., HP Petrol, Amazon)">
+      <div class="g2">
+        <input id="qDate" type="date">
+        <select id="qCat"></select>
+      </div>
+      <button class="pri" onclick="addManual()">+ Save Expense</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: UPLOAD -->
+  <div id="tab-up" class="sec">
+    <div class="card">
+      <div style="font-weight:700;font-size:15px">Upload Bank / Card Statement (PDF)</div>
+      <div style="font-size:12px;color:var(--mut);margin-top:4px">Extracts Debited (DR) spends, pairs EMI Principal + Interest, and syncs your EMI Tracker without duplicates.</div>
+      <input type="file" id="pdfFile" accept=".pdf">
+      <input type="password" id="pdfPass" placeholder="PDF Password (if protected)">
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px">
+        <input type="checkbox" id="skipGst" checked style="width:auto;margin:0"> Skip bank GST / tax &amp; fee charges
+      </label>
+      <button class="pri" onclick="processPDF()">Unlock &amp; Extract Statement</button>
+      <div id="upStatus" style="font-size:13px;margin-top:10px;color:var(--pri);font-weight:600"></div>
+    </div>
+    <div id="previewBox" style="display:none" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong id="prevTitle">Extracted Items</strong>
+        <button class="pri" style="width:auto;margin:0;padding:8px 14px" onclick="saveExtracted()">Save Selected</button>
+      </div>
+      <div id="prevList" style="margin-top:10px"></div>
+      <div id="prevCreditNote" class="note"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: SUMMARY -->
+  <div id="tab-sum" class="sec">
+    <div style="text-align:center;margin:8px 0 14px">
+      <span class="totpill" id="totSpendPill">REGULAR SPENDS • ₹0.00</span>
+      <span class="emipill" id="totEmiPill" style="display:none">EMI • ₹0.00</span>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px">Category Breakdown</div>
+      <div id="catBreak"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:700;font-size:13px">Filter</span>
+        <button id="clrBtn" onclick="clearFilters()" style="display:none;background:none;color:var(--pri);padding:2px 6px;font-size:12px">Clear All</button>
+      </div>
+      <div class="fbar">
+        <button class="fbtn" id="fb-amt" onclick="togPop('amt')">Amount ▾</button>
+        <button class="fbtn" id="fb-date" onclick="togPop('date')">Date ▾</button>
+        <button class="fbtn" id="fb-sort" onclick="togPop('sort')">Sort ▾</button>
+        <button class="fbtn" id="fb-mer" onclick="togPop('mer')">Merchant ▾</button>
+      </div>
+      <div id="fp-amt" class="fpop">
+        <div class="pills" style="margin-top:0">
+          <span class="pill" onclick="setAmtRange('','')">All ₹</span>
+          <span class="pill" onclick="setAmtRange(5000,'')">₹5,000+</span>
+          <span class="pill" onclick="setAmtRange(1000,5000)">₹1k–5k</span>
+          <span class="pill" onclick="setAmtRange(100,1000)">₹100–1k</span>
+          <span class="pill" onclick="setAmtRange('',100)">Under ₹100</span>
+        </div>
+        <div class="g2" style="margin-top:6px">
+          <input id="fMin" type="number" placeholder="Min ₹" oninput="renderSum()">
+          <input id="fMax" type="number" placeholder="Max ₹" oninput="renderSum()">
+        </div>
+      </div>
+      <div id="fp-date" class="fpop">
+        <div class="g2">
+          <div><span class="lbl" style="margin-top:0">From</span><input id="fFrom" type="date" onchange="renderSum()"></div>
+          <div><span class="lbl" style="margin-top:0">To</span><input id="fTo" type="date" onchange="renderSum()"></div>
+        </div>
+      </div>
+      <div id="fp-sort" class="fpop">
+        <select id="fSort" onchange="renderSum()" style="margin-top:0">
+          <option value="amt_desc">Money: High to Low (₹↓)</option>
+          <option value="amt_asc">Money: Low to High (₹↑)</option>
+          <option value="date_desc">Date: Newest First</option>
+          <option value="date_asc">Date: Oldest First</option>
+          <option value="name_asc">Merchant: A → Z</option>
+        </select>
+      </div>
+      <div id="fp-mer" class="fpop">
+        <input id="fSearch" placeholder="Search merchant..." oninput="renderSum()" style="margin-top:0">
+        <select id="fCat" onchange="renderSum()"></select>
+      </div>
+    </div>
+
+    <!-- BOX 1: REGULAR SPENDS -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <strong style="font-size:15px">Spends</strong>
+        <span id="spendCnt" style="font-size:12px;color:var(--mut)">0 items</span>
+      </div>
+      <div id="txList"></div>
+    </div>
+
+    <!-- BOX 2: EMI PAYMENTS -->
+    <div id="emiBox" class="card emibox" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <strong style="font-size:15px;color:#b45309">EMI Payments</strong>
+        <span id="emiBoxTot" style="font-size:13px;font-weight:700;color:#b45309">₹0.00</span>
+      </div>
+      <div id="emiTxList"></div>
+    </div>
+
+    <div id="creditNote" class="note"></div>
+  </div>
+
+  <!-- TAB 5: EMI TRACKER -->
+  <div id="tab-emi" class="sec">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <strong style="font-size:15px">Active EMI Tracker</strong>
+        <div style="font-size:12px;color:var(--mut)">Tap any EMI to view details or set nickname</div>
+      </div>
+      <button class="secbtn" onclick="openAddLoan()">+ Add EMI</button>
+    </div>
+    <div id="loanList"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <button class="nbtn act" id="nb-users" onclick="goTab('users')"><span>👤</span>Users</button>
+  <button class="nbtn" id="nb-log" onclick="goTab('log')"><span>➕</span>Log</button>
+  <button class="nbtn" id="nb-up" onclick="goTab('up')"><span>📄</span>Upload</button>
+  <button class="nbtn" id="nb-sum" onclick="goTab('sum')"><span>📊</span>Summary</button>
+  <button class="nbtn" id="nb-emi" onclick="goTab('emi')"><span>💳</span>EMI</button>
+</div>
+
+<!-- TX EDIT MODAL -->
+<div id="txModal" class="modalbg" onclick="if(event.target===this)closeTxModal()">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:16px">Edit Transaction</strong>
+      <button class="secbtn" onclick="closeTxModal()" style="border-radius:50%;width:32px;height:32px;padding:0">✕</button>
+    </div>
+    <span class="lbl">Merchant</span><input id="eMer">
+    <div class="g2">
+      <div><span class="lbl">Amount (₹)</span><input id="eAmt" type="number" step="0.01"></div>
+      <div><span class="lbl">Date</span><input id="eDate" type="date"></div>
+    </div>
+    <span class="lbl">Category</span><select id="eCat"></select>
+    <button class="pri" onclick="saveTxEdit()">Save Changes</button>
+    <button id="delTxBtn" class="dng" onclick="deleteTxStep()">Delete Transaction</button>
+  </div>
+</div>
+
+<!-- EMI DETAIL MODAL -->
+<div id="loanModal" class="modalbg" onclick="if(event.target===this)closeLoanModal()">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong id="lmTitle" style="font-size:17px">EMI Loan</strong>
+      <button class="secbtn" onclick="closeLoanModal()" style="border-radius:50%;width:32px;height:32px;padding:0">✕</button>
+    </div>
+    <span class="lbl">Nickname (to easily identify this EMI)</span>
+    <input id="lmNick" placeholder="e.g., iPhone EMI, Bike Loan">
+    <div class="g2">
+      <div><span class="lbl">Monthly EMI (₹)</span><input id="lmEmi" type="number" step="0.01"></div>
+      <div><span class="lbl">Actual Principal / Loan (₹)</span><input id="lmPrinc" type="number" step="0.01"></div>
+    </div>
+    <div class="g2">
+      <div><span class="lbl">Interest Percentage (% p.a.)</span><input id="lmRate" type="number" step="0.01"></div>
+      <div><span class="lbl">Started Month</span><input id="lmStart" placeholder="e.g., Aug 2026"></div>
+    </div>
+    <div class="g2">
+      <div><span class="lbl">Months Paid</span><input id="lmPaid" type="number"></div>
+      <div><span class="lbl">Total Months</span><input id="lmTenure" type="number"></div>
+    </div>
+    <span class="lbl">Balance Principal (₹)</span>
+    <input id="lmBal" type="number" step="0.01">
+    <button class="pri" onclick="saveLoanEdit()">Save EMI Details</button>
+    <button class="dng" onclick="deleteLoan()">Remove Loan</button>
+  </div>
+</div>
+
+<script>
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+var DEFAULT_CATS = ["Bike Petrol","Car Petrol","Groceries","Dining","Bills & Recharge","Work Travel","Shopping","Travel","Health","EMI","Bank Fees & GST","Others"];
+var KEY = "upi_tracker_state_v1";
+var S = { users:["Ravikumar","Family","Work Claims"], active:"Ravikumar", cats: DEFAULT_CATS.slice(), tx:[], credits:[], loans:[] };
+var selectedCat = "Bike Petrol";
+var extracted = { tx:[], credits:0, loans:[] };
+var editTxId = null, delConfirm = false, editLoanId = null, openPop = null, toastTimer = null;
+
+function showToast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { t.style.display = "none"; }, 2200);
+}
+
+var SYNC_URL_KEY = "upi_tracker_sync_url";
+var SYNC_PIN_KEY = "upi_tracker_sync_pin";
+
+function setSyncStatus(txt) {
+  var el = document.getElementById("syncSt");
+  if (el) el.textContent = txt;
+}
+
+function applyStateObj(d) {
+  if (!d) return;
+  S.users = Array.isArray(d.users) && d.users.length ? d.users : S.users;
+  S.active = d.active || d.activeUser || S.users[0];
+  if (Array.isArray(d.cats) && d.cats.length) S.cats = d.cats;
+  var rawTx = d.tx || d.transactions || [];
+  S.tx = rawTx.map(function(x) {
+    return {
+      id: x.id || (Date.now() + Math.random()),
+      user: x.user || S.active,
+      mer: String(x.mer || x.merchant || x.cat || "Unknown"),
+      amt: parseFloat(x.amt || x.amount || 0),
+      date: x.date || new Date().toISOString().slice(0,10),
+      cat: x.cat || x.category || "Others",
+      sub: x.sub || ""
+    };
+  });
+  S.credits = Array.isArray(d.credits) ? d.credits : [];
+  S.loans = Array.isArray(d.loans) ? d.loans : [];
+  S.loans.forEach(fillMissingLoanMath);
+  if (S.cats.indexOf(selectedCat) < 0 && S.cats.length) selectedCat = S.cats[0];
+}
+
+function connectDriveSync() {
+  var u = document.getElementById("syncUrlInp").value.trim();
+  var k = document.getElementById("syncKeyInp").value.trim() || "RK-UPI-2026";
+  if (!u) return alert("Paste your Apps Script Web App URL.");
+  localStorage.setItem(SYNC_URL_KEY, u);
+  localStorage.setItem(SYNC_PIN_KEY, k);
+  pullFromDrive(true);
+}
+
+function pullFromDrive(pushIfEmpty) {
+  var u = localStorage.getItem(SYNC_URL_KEY) || "";
+  var k = localStorage.getItem(SYNC_PIN_KEY) || "RK-UPI-2026";
+  if (!u) { setSyncStatus("Offline (not linked to Drive)"); return; }
+  setSyncStatus("Syncing with Drive...");
+
+  var cbName = "_driveCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+  var script = document.createElement("script");
+  var timer = setTimeout(function() {
+    cleanup();
+    setSyncStatus("Sync timeout — check URL");
+  }, 12000);
+
+  function cleanup() {
+    clearTimeout(timer);
+    try { delete window[cbName]; } catch(e) { window[cbName] = undefined; }
+    if (script.parentNode) script.parentNode.removeChild(script);
+  }
+
+  window[cbName] = function(res) {
+    cleanup();
+    if (!res || !res.ok) { setSyncStatus("Sync error: " + ((res && res.error) || "Auth")); return; }
+    if (res.data) {
+      applyStateObj(res.data);
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+      populateCats();
+      renderUsers();
+      renderSum();
+      renderLoans();
+    } else if (pushIfEmpty || S.tx.length || S.loans.length) {
+      pushToDrive();
+    }
+    setSyncStatus("Synced with Google Drive ✓");
+  };
+
+  script.onerror = function() {
+    cleanup();
+    setSyncStatus("Offline / Sync paused");
+  };
+
+  script.src = u + (u.indexOf("?") >= 0 ? "&" : "?") + "key=" + encodeURIComponent(k) + "&callback=" + cbName;
+  document.body.appendChild(script);
+}
+
+function pushToDrive() {
+  var u = localStorage.getItem(SYNC_URL_KEY) || "";
+  var k = localStorage.getItem(SYNC_PIN_KEY) || "RK-UPI-2026";
+  if (!u) return;
+  setSyncStatus("Saving to Drive...");
+  fetch(u, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ key: k, state: S })
+  })
+    .then(function() {
+      setSyncStatus("Synced with Google Drive ✓");
+    })
+    .catch(function() { setSyncStatus("Saved locally (offline)"); });
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) applyStateObj(JSON.parse(raw));
+    var su = localStorage.getItem(SYNC_URL_KEY) || "";
+    var sk = localStorage.getItem(SYNC_PIN_KEY) || "RK-UPI-2026";
+    if (document.getElementById("syncUrlInp")) document.getElementById("syncUrlInp").value = su;
+    if (document.getElementById("syncKeyInp")) document.getElementById("syncKeyInp").value = sk;
+  } catch(e) {}
+  pullFromDrive(false);
+}
+
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+  pushToDrive();
+}
+
+function calcPV(emi, rate, n) {
+  emi = parseFloat(emi) || 0;
+  rate = parseFloat(rate) || 0;
+  n = parseInt(n, 10) || 0;
+  if (!emi || !n) return 0;
+  if (!rate) return Math.round(emi * n * 100) / 100;
+  var r = (rate / 100) / 12;
+  var pv = emi * (1 - Math.pow(1 + r, -n)) / r;
+  return Math.round(pv * 100) / 100;
+}
+
+function fillMissingLoanMath(l) {
+  var emi = parseFloat(l.emi) || 0;
+  var rate = parseFloat(l.rate) || 0;
+  var tenure = parseInt(l.tenure, 10) || 0;
+  var paid = parseInt(l.paid, 10) || 0;
+  var rem = tenure > paid ? (tenure - paid) : 0;
+  if ((!l.princ || parseFloat(l.princ) <= 0) && emi > 0 && tenure > 0) {
+    l.princ = calcPV(emi, rate, tenure);
+  }
+  if ((!l.balPrinc || parseFloat(l.balPrinc) <= 0) && emi > 0 && rem > 0) {
+    l.balPrinc = calcPV(emi, rate, rem);
+  }
+}
+
+function getIcon(mer, cat) {
+  var m = (String(mer) + " " + String(cat)).toLowerCase();
+  if (cat === "EMI" || /emi|loan/.test(m)) return { i:"💳", bg:"#fef3c7" };
+  if (/amazon/.test(m)) return { i:"🛒", bg:"#ffedd5" };
+  if (/flipkart/.test(m)) return { i:"🛍️", bg:"#dbeafe" };
+  if (/petrol|hpcl|bpcl|iocl|indianoil|shell|fuel/.test(m)) return { i:"⛽", bg:"#fee2e2" };
+  if (/swiggy|zomato|food|dining|restaurant|cafe|bakery/.test(m)) return { i:"🍔", bg:"#fce7f3" };
+  if (/airtel|jio|vi |vodafone|bill|electric|recharge/.test(m)) return { i:"📱", bg:"#e0e7ff" };
+  if (/uber|ola|rapido|irctc|metro|rail|travel/.test(m)) return { i:"🚕", bg:"#fef9c3" };
+  if (/mart|super|grocer|blinkit|zepto|bigbasket/.test(m)) return { i:"🥦", bg:"#dcfce7" };
+  if (/pharm|med|apollo|hospital/.test(m)) return { i:"💊", bg:"#ccfbf1" };
+  return { i:"🏷️", bg:"#f3f4f6" };
+}
+
+function autoCat(mer) {
+  var m = String(mer).toLowerCase().replace(/eligible\s+for\s+emi/g, "");
+  if (/\b(smartemi|flexipay|install?ment)\b|\bemi\s*(loan|payment|debit|repayment|install?ment|#)|\b(loan|car|home|bike|personal)\s+emi\b|\bemi$/i.test(m)) return "EMI";
+  if (/cgst|sgst|igst|gst|surcharge|fee|interest/.test(m)) return "Bank Fees & GST";
+  if (/petrol|hpcl|bpcl|iocl|indianoil|shell|fuel/.test(m)) return "Bike Petrol";
+  if (/swiggy|zomato|cafe|restaurant|hotel|bakery|tea|coffee/.test(m)) return "Dining";
+  if (/amazon|flipkart|myntra|ajio|meesho/.test(m)) return "Shopping";
+  if (/mart|grocer|blinkit|zepto|bigbasket|dmart|milk|veg/.test(m)) return "Groceries";
+  if (/airtel|jio|recharge|electric|broadband|bill/.test(m)) return "Bills & Recharge";
+  if (/uber|ola|rapido|irctc|redbus|metro/.test(m)) return "Travel";
+  if (/pharm|med|apollo|clinic|hospital/.test(m)) return "Health";
+  return "Others";
+}
+
+function goTab(t) {
+  ["users","log","up","sum","emi"].forEach(function(k) {
+    document.getElementById("tab-" + k).className = "sec" + (k === t ? " act" : "");
+    document.getElementById("nb-" + k).className = "nbtn" + (k === t ? " act" : "");
+  });
+  if (t === "sum") renderSum();
+  if (t === "emi") renderLoans();
+}
+
+function renderUsers() {
+  document.getElementById("hdrUser").textContent = "User: " + S.active + " ▾";
+  document.getElementById("userPills").innerHTML = S.users.map(function(u) {
+    var act = u === S.active;
+    return '<div class="ucard' + (act ? ' act' : '') + '" onclick="setUser(\'' + u.replace(/'/g,"\\'") + '\')">' +
+      '<span>' + u + '</span>' + (act ? '<span>✓</span>' : '') +
+    '</div>';
+  }).join("");
+}
+
+function setUser(u) {
+  S.active = u;
+  saveState();
+  renderUsers();
+  renderSum();
+  renderLoans();
+}
+
+function addUser() {
+  var v = document.getElementById("newUserInp").value.trim();
+  if (!v) return;
+  if (S.users.indexOf(v) < 0) S.users.push(v);
+  S.active = v;
+  document.getElementById("newUserInp").value = "";
+  saveState();
+  renderUsers();
+  showToast("Switched to " + v);
+}
+
+function populateCats() {
+  var opts = S.cats.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
+  document.getElementById("qCat").innerHTML = opts;
+  document.getElementById("qCat").value = selectedCat;
+  document.getElementById("eCat").innerHTML = opts;
+  document.getElementById("fCat").innerHTML = '<option value="">All Categories</option>' + opts;
+  if (!document.getElementById("qDate").value) {
+    document.getElementById("qDate").value = new Date().toISOString().slice(0,10);
+  }
+  renderQuickCats();
+}
+
+function renderQuickCats() {
+  var quickList = S.cats.filter(function(c) { return c !== "EMI" && c !== "Bank Fees & GST"; });
+  document.getElementById("catQuickList").innerHTML = quickList.map(function(c, idx) {
+    var act = c === selectedCat;
+    return '<div class="catrow">' +
+      '<button type="button" class="catbtn' + (act ? ' act' : '') + '" onclick="selectCat(\'' + c.replace(/'/g,"\\'") + '\')">' +
+        '<span>' + c + '</span>' + (act ? '<span>✓</span>' : '') +
+      '</button>' +
+      '<div class="amtbox"><input id="qa_' + idx + '" type="number" step="0.01" placeholder=""></div>' +
+      '<button type="button" class="qadd" onclick="quickLog(' + idx + ',\'' + c.replace(/'/g,"\\'") + '\')">+ Add</button>' +
+    '</div>';
+  }).join("");
+}
+
+function selectCat(c) {
+  selectedCat = c;
+  document.getElementById("qCat").value = c;
+  renderQuickCats();
+}
+
+function addCustomCat() {
+  var v = document.getElementById("newCatInp").value.trim();
+  if (!v) return;
+  if (S.cats.indexOf(v) < 0) S.cats.unshift(v);
+  selectedCat = v;
+  document.getElementById("newCatInp").value = "";
+  saveState();
+  populateCats();
+  showToast("Added category: " + v);
+}
+
+function quickLog(idx, cat) {
+  var inp = document.getElementById("qa_" + idx);
+  var amt = parseFloat(inp.value);
+  if (!amt || amt <= 0) return showToast("Enter amount first");
+  var dt = document.getElementById("qDate").value || new Date().toISOString().slice(0,10);
+  S.tx.push({ id: Date.now() + Math.random(), user: S.active, mer: cat, amt: amt, date: dt, cat: cat, sub: "" });
+  saveState();
+  inp.value = "";
+  selectedCat = cat;
+  renderQuickCats();
+  showToast("Saved ₹" + amt.toFixed(2) + " • " + cat);
+}
+
+function addManual() {
+  var mer = document.getElementById("qMer").value.trim();
+  var amt = parseFloat(document.getElementById("qAmt").value);
+  var date = document.getElementById("qDate").value || new Date().toISOString().slice(0,10);
+  var cat = document.getElementById("qCat").value;
+  if (!amt || amt <= 0) return alert("Enter amount.");
+  S.tx.push({ id: Date.now() + Math.random(), user: S.active, mer: mer || cat, amt: amt, date: date, cat: cat, sub: "" });
+  saveState();
+  document.getElementById("qMer").value = "";
+  document.getElementById("qAmt").value = "";
+  showToast("Saved ₹" + amt.toFixed(2) + "!");
+}
+
+function normDate(str) {
+  var m = String(str).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  if (m) return m[3] + "-" + m[2] + "-" + m[1];
+  return new Date().toISOString().slice(0,10);
+}
+
+function calcStartMonth(dateStr, instNo) {
+  var d = new Date(dateStr || Date.now());
+  if (isNaN(d.getTime())) d = new Date();
+  var p = parseInt(instNo, 10) || 1;
+  d.setMonth(d.getMonth() - (p - 1));
+  return d.toLocaleString("en-IN", { month: "short", year: "numeric" });
+}
+
+async function processPDF() {
+  var f = document.getElementById("pdfFile").files[0];
+  if (!f) return alert("Please select a PDF file.");
+  var pass = document.getElementById("pdfPass").value;
+  var st = document.getElementById("upStatus");
+  st.textContent = "Unlocking PDF...";
+  try {
+    var buf = await f.arrayBuffer();
+    var pdf = await pdfjsLib.getDocument({ data: buf, password: pass }).promise;
+    var fullText = "";
+    for (var i = 1; i <= pdf.numPages; i++) {
+      var page = await pdf.getPage(i);
+      var tc = await page.getTextContent();
+      var lastY = null, line = "";
+      tc.items.forEach(function(it) {
+        if (lastY !== null && Math.abs(it.transform[5] - lastY) > 4) {
+          fullText += line + "\n";
+          line = "";
+        }
+        line += it.str + " ";
+        lastY = it.transform[5];
+      });
+      fullText += line + "\n";
+    }
+    parseStatement(fullText);
+    st.textContent = "Unlocked " + pdf.numPages + " pages • Found " + extracted.tx.length + " spends & " + extracted.loans.length + " EMI loans.";
+  } catch(e) {
+    st.textContent = "Error: " + (e.message || e);
+  }
+}
+
+function parseStatement(txt) {
+  var skipGst = document.getElementById("skipGst").checked;
+  var lines = txt.split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+  var rawTx = [], credits = 0, emiMap = {}, loanSummary = {};
+
+  // 1. Scan SmartEMI Loan Summary strictly row-by-row (bounded before Pre-closure/GST Summary)
+  var sumIdx = txt.search(/SmartEMI\s+Loan\s+Summary|Loan\s+Summary/i);
+  if (sumIdx >= 0) {
+    var sumTxt = txt.slice(sumIdx);
+    var endIdx = sumTxt.search(/\*?\s*Pre-closure|GST\s+Summary/i);
+    if (endIdx > 0) sumTxt = sumTxt.slice(0, endIdx);
+
+    var loanRe = /\b0{0,5}(\d{9,12})\b/g, m, matches = [];
+    while ((m = loanRe.exec(sumTxt)) !== null) {
+      matches.push({ loanNo: m[1].replace(/^0+/, ""), index: m.index });
+    }
+    matches.forEach(function(cur, idx) {
+      var nextIdx = (idx + 1 < matches.length) ? matches[idx + 1].index : sumTxt.length;
+      var chunk = sumTxt.slice(cur.index, nextIdx);
+      var tenM = chunk.match(/(\d{1,2})\s*Months?/i);
+      var rateM = chunk.match(/(\d{1,2}(?:\.\d{1,2})?)\s*%/);
+      var dtM = chunk.match(/(\d{2}\/\d{2}\/\d{4})/);
+      var amts = (chunk.match(/\d{1,3}(?:,\d{3})*\.\d{2}/g) || []).map(function(a) {
+        return parseFloat(a.replace(/,/g, ""));
+      }).filter(function(n) { return n > 0; });
+      loanSummary[cur.loanNo] = {
+        loanNo: cur.loanNo,
+        tenure: tenM ? parseInt(tenM[1], 10) : 0,
+        rate: rateM ? parseFloat(rateM[1]) : 0,
+        startMonth: dtM ? calcStartMonth(normDate(dtM[1]), 1) : "",
+        princ: amts.length >= 1 ? amts[0] : 0,
+        balPrinc: amts.length >= 2 ? amts[1] : 0
+      };
+    });
+  }
+
+  // 2. Parse transaction lines
+  lines.forEach(function(ln) {
+    if (/Months?\s+\d+%|SmartEMI\s+Loan\s+Summary/i.test(ln)) return;
+    var dm = ln.match(/^(\d{2}\/\d{2}\/\d{4})/);
+    if (!dm) return;
+    var dt = normDate(dm[1]);
+    var rest = ln.slice(dm[0].length).replace(/^\s*\|\s*\d{2}:\d{2}\s*/, "").trim();
+
+    var parts = rest.split(/(?=\d{2}\/\d{2}\/\d{4}\s*\|\s*\d{2}:\d{2})/);
+    parts.forEach(function(p) {
+      var pDt = dt;
+      var subDm = p.match(/^(\d{2}\/\d{2}\/\d{4})\s*\|\s*\d{2}:\d{2}\s*/);
+      if (subDm) { pDt = normDate(subDm[1]); p = p.slice(subDm[0].length).trim(); }
+
+      var am = p.match(/(?:Rs\.?|INR|₹|C)?\s*([\d,]+\.\d{2})\s*(CR|DR|Cr|Dr|\+|l)?\s*$/);
+      if (!am) return;
+      var amt = parseFloat(am[1].replace(/,/g, ""));
+      if (!amt || amt <= 0) return;
+      var flag = (am[2] || "").toUpperCase();
+      var desc = p.slice(0, am.index).replace(/[-+]?\s*(CR|DR)\s*$/i, "").trim();
+
+      if (flag === "CR" || flag === "+" || /\bBPPY\b|\bREFUND\b|\bPAYMENT RECEIVED\b|\bCR\b/i.test(desc)) {
+        credits += amt;
+        return;
+      }
+      if (skipGst && /\b(CGST|SGST|IGST|GST|SURCHARGE)\b/i.test(desc)) return;
+
+      var em = desc.match(/OFFUS\s+EMI,(PRIN|INT)\s+NBR?:?(\d+)[,\s]+0*(\d{6,})/i);
+      if (em) {
+        var kind = em[1].toUpperCase();
+        var inst = parseInt(em[2], 10);
+        var loanNo = em[3];
+        var k = loanNo + "_" + inst;
+        if (!emiMap[k]) emiMap[k] = { loanNo: loanNo, inst: inst, date: pDt, prin: 0, int: 0 };
+        if (kind === "PRIN") emiMap[k].prin += amt; else emiMap[k].int += amt;
+        return;
+      }
+
+      if (/^EMI\s+/i.test(desc) && !/^EMI\s+(?:LOAN|INSTALL?MENT|PAYMENT|DEBIT|REPAYMENT|PRIN|INT)\b/i.test(desc)) {
+        desc = desc.replace(/^EMI\s+/i, "").trim();
+      }
+
+      rawTx.push({
+        mer: desc || "Merchant",
+        amt: amt,
+        date: pDt,
+        cat: autoCat(desc),
+        sub: ""
+      });
+    });
+  });
+
+  // 3. Combine paired EMIs and build loans list
+  var loansOut = [];
+  Object.keys(emiMap).forEach(function(k) {
+    var e = emiMap[k];
+    var tot = Math.round((e.prin + e.int) * 100) / 100;
+    rawTx.push({
+      mer: "EMI Loan #" + e.loanNo + " (Inst " + e.inst + ")",
+      amt: tot,
+      date: e.date,
+      cat: "EMI",
+      sub: "Principal ₹" + e.prin.toFixed(2) + " + Interest ₹" + e.int.toFixed(2)
+    });
+    var sm = loanSummary[e.loanNo] || {};
+    var loanObj = {
+      loanNo: e.loanNo,
+      emi: tot,
+      paid: e.inst,
+      tenure: sm.tenure || 0,
+      rate: sm.rate || 0,
+      startMonth: sm.startMonth || calcStartMonth(e.date, e.inst),
+      princ: sm.princ || 0,
+      balPrinc: sm.balPrinc || 0
+    };
+    fillMissingLoanMath(loanObj);
+    loansOut.push(loanObj);
+  });
+
+  extracted = { tx: rawTx, credits: Math.round(credits * 100) / 100, loans: loansOut };
+  renderPreview();
+}
+
+function renderPreview() {
+  document.getElementById("previewBox").style.display = "block";
+  document.getElementById("prevTitle").textContent = "Found (" + extracted.tx.length + ")";
+  document.getElementById("prevList").innerHTML = extracted.tx.map(function(t, idx) {
+    var opts = S.cats.map(function(c) { return '<option' + (c === t.cat ? ' selected' : '') + '>' + c + '</option>'; }).join("");
+    return '<div style="padding:10px 0;border-bottom:1px solid #f3f4f6">' +
+      '<div style="display:flex;align-items:flex-start;gap:8px">' +
+        '<input type="checkbox" id="pc_' + idx + '" checked style="width:auto;margin-top:4px">' +
+        '<div style="flex:1">' +
+          '<div style="font-size:15px;font-weight:700">' + t.mer + '</div>' +
+          (t.sub ? '<div style="font-size:12px;color:#b45309">' + t.sub + '</div>' : '') +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px">' +
+            '<span style="font-size:12px;color:var(--mut)">' + t.date + ' • <strong>₹' + t.amt.toFixed(2) + '</strong></span>' +
+            '<select id="ps_' + idx + '" style="width:auto;margin:0;padding:5px 8px;font-size:12px">' + opts + '</select>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+  document.getElementById("prevCreditNote").textContent = extracted.credits > 0 ? ("Note: ₹" + extracted.credits.toFixed(2) + " in credited amounts excluded from spends.") : "";
+}
+
+function saveExtracted() {
+  var added = 0, skipped = 0;
+  extracted.tx.forEach(function(t, idx) {
+    var cb = document.getElementById("pc_" + idx);
+    if (!cb || !cb.checked) return;
+    var cat = document.getElementById("ps_" + idx).value;
+    var dup = S.tx.some(function(x) {
+      return x.user === S.active && x.date === t.date && Math.abs(x.amt - t.amt) < 0.01 && x.mer.toLowerCase() === t.mer.toLowerCase();
+    });
+    if (dup) { skipped++; return; }
+    S.tx.push({ id: Date.now() + Math.random(), user: S.active, mer: t.mer, amt: t.amt, date: t.date, cat: cat, sub: t.sub || "" });
+    added++;
+  });
+  if (extracted.credits > 0) {
+    S.credits.push({ user: S.active, amt: extracted.credits, date: new Date().toISOString().slice(0,10) });
+  }
+  extracted.loans.forEach(function(nl) {
+    var ex = S.loans.find(function(l) { return l.user === S.active && l.loanNo === nl.loanNo; });
+    if (ex) {
+      if (nl.paid > (ex.paid || 0)) ex.paid = nl.paid;
+      if (nl.tenure) ex.tenure = nl.tenure;
+      if (nl.rate) ex.rate = nl.rate;
+      if (nl.emi) ex.emi = nl.emi;
+      if (nl.princ) ex.princ = nl.princ;
+      if (nl.balPrinc) ex.balPrinc = nl.balPrinc;
+      if (nl.startMonth && !ex.startMonth) ex.startMonth = nl.startMonth;
+      fillMissingLoanMath(ex);
+    } else {
+      nl.id = Date.now() + Math.random();
+      nl.user = S.active;
+      nl.nickname = "";
+      fillMissingLoanMath(nl);
+      S.loans.push(nl);
+    }
+  });
+  saveState();
+  document.getElementById("previewBox").style.display = "none";
+  alert("Saved " + added + " new items" + (skipped ? (" (" + skipped + " duplicates skipped)") : "") + " & synced EMI Tracker!");
+  goTab("sum");
+}
+
+function togPop(name) {
+  ["amt","date","sort","mer"].forEach(function(k) {
+    var el = document.getElementById("fp-" + k);
+    var bt = document.getElementById("fb-" + k);
+    if (k === name && openPop !== name) {
+      el.classList.add("open"); bt.classList.add("act");
+    } else {
+      el.classList.remove("open"); bt.classList.remove("act");
+    }
+  });
+  openPop = (openPop === name) ? null : name;
+}
+
+function setAmtRange(mn, mx) {
+  document.getElementById("fMin").value = mn;
+  document.getElementById("fMax").value = mx;
+  renderSum();
+}
+
+function clearFilters() {
+  ["fMin","fMax","fFrom","fTo","fSearch","fCat"].forEach(function(id) { document.getElementById(id).value = ""; });
+  document.getElementById("fSort").value = "amt_desc";
+  renderSum();
+}
+
+function renderSum() {
+  var list = S.tx.filter(function(x) { return x.user === S.active; });
+  var mn = parseFloat(document.getElementById("fMin").value);
+  var mx = parseFloat(document.getElementById("fMax").value);
+  var fr = document.getElementById("fFrom").value;
+  var to = document.getElementById("fTo").value;
+  var q = document.getElementById("fSearch").value.trim().toLowerCase();
+  var fc = document.getElementById("fCat").value;
+  var srt = document.getElementById("fSort").value;
+
+  var hasF = !isNaN(mn) || !isNaN(mx) || fr || to || q || fc;
+  document.getElementById("clrBtn").style.display = hasF ? "inline-block" : "none";
+
+  var filt = list.filter(function(x) {
+    if (!isNaN(mn) && x.amt < mn) return false;
+    if (!isNaN(mx) && x.amt > mx) return false;
+    if (fr && x.date < fr) return false;
+    if (to && x.date > to) return false;
+    if (q && x.mer.toLowerCase().indexOf(q) < 0) return false;
+    if (fc && x.cat !== fc) return false;
+    return true;
+  });
+
+  filt.sort(function(a, b) {
+    if (srt === "amt_desc") return b.amt - a.amt;
+    if (srt === "amt_asc") return a.amt - b.amt;
+    if (srt === "date_desc") return b.date.localeCompare(a.date);
+    if (srt === "date_asc") return a.date.localeCompare(b.date);
+    return a.mer.localeCompare(b.mer);
+  });
+
+  var reg = filt.filter(function(x) { return x.cat !== "EMI"; });
+  var emis = filt.filter(function(x) { return x.cat === "EMI"; });
+  var regTot = reg.reduce(function(s, x) { return s + x.amt; }, 0);
+  var emiTot = emis.reduce(function(s, x) { return s + x.amt; }, 0);
+
+  document.getElementById("totSpendPill").textContent = "REGULAR SPENDS • ₹" + regTot.toFixed(2);
+  var ep = document.getElementById("totEmiPill");
+  ep.style.display = emiTot > 0 ? "inline-block" : "none";
+  ep.textContent = "EMI • ₹" + emiTot.toFixed(2);
+
+  var cmap = {};
+  reg.forEach(function(x) { cmap[x.cat] = (cmap[x.cat] || 0) + x.amt; });
+  var ckeys = Object.keys(cmap).sort(function(a, b) { return cmap[b] - cmap[a]; });
+  document.getElementById("catBreak").innerHTML = ckeys.length ? ckeys.map(function(c) {
+    var ic = getIcon("", c);
+    return '<div class="row" onclick="document.getElementById(\'fCat\').value=\'' + c.replace(/'/g,"\\'") + '\';renderSum()">' +
+      '<div style="display:flex;align-items:center"><span class="ico" style="width:30px;height:30px;font-size:14px;background:' + ic.bg + '">' + ic.i + '</span><span style="font-size:14px;font-weight:600">' + c + '</span></div>' +
+      '<strong>₹' + cmap[c].toFixed(2) + '</strong></div>';
+  }).join("") : '<div style="font-size:13px;color:var(--mut)">No regular spends yet.</div>';
+
+  document.getElementById("spendCnt").textContent = reg.length + " items";
+  document.getElementById("txList").innerHTML = reg.length ? reg.map(txRowHTML).join("") : '<div style="font-size:13px;color:var(--mut)">No matching spends.</div>';
+
+  var eb = document.getElementById("emiBox");
+  eb.style.display = emis.length ? "block" : "none";
+  document.getElementById("emiBoxTot").textContent = "₹" + emiTot.toFixed(2);
+  document.getElementById("emiTxList").innerHTML = emis.map(txRowHTML).join("");
+
+  var crTot = S.credits.filter(function(c) { return c.user === S.active; }).reduce(function(s, c) { return s + (c.amt || 0); }, 0);
+  document.getElementById("creditNote").textContent = crTot > 0 ? ("Excluded Credited Amount: ₹" + crTot.toFixed(2)) : "";
+}
+
+function txRowHTML(x) {
+  var ic = getIcon(x.mer, x.cat);
+  var d = new Date(x.date);
+  var ds = isNaN(d.getTime()) ? x.date : d.toLocaleDateString("en-IN", { day:"2-digit", month:"short" });
+  return '<div class="row" onclick="openTxModal(\'' + x.id + '\')">' +
+    '<div style="display:flex;align-items:center;min-width:0">' +
+      '<div class="ico" style="background:' + ic.bg + '">' + ic.i + '</div>' +
+      '<div style="min-width:0">' +
+        '<div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + x.mer + '</div>' +
+        '<div style="font-size:12px;color:var(--mut)">' + (x.sub || x.cat.toLowerCase()) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div style="text-align:right;flex-shrink:0;margin-left:8px">' +
+      '<div style="font-size:14px;font-weight:700">₹' + x.amt.toFixed(2) + '</div>' +
+      '<div style="font-size:11px;color:var(--mut)">' + ds + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function openTxModal(id) {
+  var x = S.tx.find(function(t) { return String(t.id) === String(id); });
+  if (!x) return;
+  editTxId = x.id; delConfirm = false;
+  document.getElementById("eMer").value = x.mer;
+  document.getElementById("eAmt").value = x.amt;
+  document.getElementById("eDate").value = x.date;
+  document.getElementById("eCat").value = x.cat;
+  document.getElementById("delTxBtn").textContent = "Delete Transaction";
+  document.getElementById("txModal").classList.add("open");
+}
+
+function closeTxModal() { document.getElementById("txModal").classList.remove("open"); }
+
+function saveTxEdit() {
+  var x = S.tx.find(function(t) { return String(t.id) === String(editTxId); });
+  if (!x) return;
+  x.mer = document.getElementById("eMer").value.trim() || x.mer;
+  x.amt = parseFloat(document.getElementById("eAmt").value) || x.amt;
+  x.date = document.getElementById("eDate").value || x.date;
+  x.cat = document.getElementById("eCat").value;
+  saveState(); closeTxModal(); renderSum();
+}
+
+function deleteTxStep() {
+  if (!delConfirm) {
+    delConfirm = true;
+    document.getElementById("delTxBtn").textContent = "Tap Again to Confirm Delete";
+    return;
+  }
+  S.tx = S.tx.filter(function(t) { return String(t.id) !== String(editTxId); });
+  saveState(); closeTxModal(); renderSum();
+}
+
+function renderLoans() {
+  var list = S.loans.filter(function(l) { return l.user === S.active; });
+  var box = document.getElementById("loanList");
+  if (!list.length) {
+    box.innerHTML = '<div class="card" style="font-size:13px;color:var(--mut)">No active EMIs yet. Upload a statement or tap "+ Add EMI".</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(l) {
+    fillMissingLoanMath(l);
+    var title = l.nickname ? (l.nickname + " (#" + l.loanNo + ")") : ("Loan #" + l.loanNo);
+    var ten = l.tenure ? l.tenure : "?";
+    return '<div class="card lcard" onclick="openLoanModal(\'' + l.id + '\')">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<div><strong>' + title + '</strong><div style="font-size:12px;color:var(--mut);margin-top:2px">Started: ' + (l.startMonth || "Unknown") + ' • ' + (l.rate || 0) + '% p.a.</div></div>' +
+        '<span style="background:#fef3c7;color:#b45309;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700">Paid ' + (l.paid || 0) + ' / ' + ten + ' Mo</span>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid #f3f4f6;font-size:13px">' +
+        '<span>EMI: <strong>₹' + (parseFloat(l.emi) || 0).toFixed(2) + '</strong></span>' +
+        '<span>Bal Princ: <strong style="color:#b45309">₹' + (parseFloat(l.balPrinc) || 0).toFixed(2) + '</strong></span>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+}
+
+function openAddLoan() {
+  var no = prompt("Enter Loan Number (or short ID):");
+  if (!no) return;
+  var nl = { id: Date.now() + Math.random(), user: S.active, loanNo: no.trim(), nickname: "", emi: 0, princ: 0, rate: 0, startMonth: "", paid: 0, tenure: 0, balPrinc: 0 };
+  S.loans.push(nl);
+  saveState(); renderLoans(); openLoanModal(nl.id);
+}
+
+function openLoanModal(id) {
+  var l = S.loans.find(function(x) { return String(x.id) === String(id); });
+  if (!l) return;
+  fillMissingLoanMath(l);
+  editLoanId = l.id;
+  document.getElementById("lmTitle").textContent = "EMI Loan #" + l.loanNo;
+  document.getElementById("lmNick").value = l.nickname || "";
+  document.getElementById("lmEmi").value = l.emi || "";
+  document.getElementById("lmPrinc").value = l.princ || "";
+  document.getElementById("lmRate").value = l.rate || "";
+  document.getElementById("lmStart").value = l.startMonth || "";
+  document.getElementById("lmPaid").value = l.paid || "";
+  document.getElementById("lmTenure").value = l.tenure || "";
+  document.getElementById("lmBal").value = l.balPrinc || "";
+  document.getElementById("loanModal").classList.add("open");
+}
+
+function closeLoanModal() { document.getElementById("loanModal").classList.remove("open"); }
+
+function saveLoanEdit() {
+  var l = S.loans.find(function(x) { return String(x.id) === String(editLoanId); });
+  if (!l) return;
+  l.nickname = document.getElementById("lmNick").value.trim();
+  l.emi = parseFloat(document.getElementById("lmEmi").value) || 0;
+  l.princ = parseFloat(document.getElementById("lmPrinc").value) || 0;
+  l.rate = parseFloat(document.getElementById("lmRate").value) || 0;
+  l.startMonth = document.getElementById("lmStart").value.trim();
+  l.paid = parseInt(document.getElementById("lmPaid").value, 10) || 0;
+  l.tenure = parseInt(document.getElementById("lmTenure").value, 10) || 0;
+  l.balPrinc = parseFloat(document.getElementById("lmBal").value) || 0;
+  fillMissingLoanMath(l);
+  saveState(); closeLoanModal(); renderLoans();
+}
+
+function deleteLoan() {
+  if (!confirm("Remove this EMI loan from tracker?")) return;
+  S.loans = S.loans.filter(function(x) { return String(x.id) !== String(editLoanId); });
+  saveState(); closeLoanModal(); renderLoans();
+}
+
+loadState();
+populateCats();
+renderUsers();
+</script>
+</body>
+</html>
